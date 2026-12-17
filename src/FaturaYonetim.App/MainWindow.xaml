@@ -1,0 +1,162 @@
+<Window x:Class="FaturaYonetim.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:controls="clr-namespace:FaturaYonetim.App.Views.Controls"
+        xmlns:views="clr-namespace:FaturaYonetim.App.Views"
+        Title="Fatura / Sipariş Yönetimi"
+        Height="760"
+        Width="1280"
+        MinHeight="600"
+        MinWidth="1024"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource AppFontFamily}"
+        TextElement.FontSize="{StaticResource FontSizeBody}"
+        TextElement.Foreground="{DynamicResource AppTextBrush}"
+        Background="{DynamicResource AppBackgroundBrush}">
+    <Grid>
+        <Grid Visibility="{Binding IsAuthenticated, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{DynamicResource AppSidebarBrush}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="{StaticResource SidebarPad}">
+                    <Border Width="32"
+                            Height="32"
+                            CornerRadius="8"
+                            Background="{DynamicResource BrandBrush}">
+                        <TextBlock Text="F"
+                                   Foreground="{DynamicResource OnBrandBrush}"
+                                   FontWeight="SemiBold"
+                                   FontSize="{StaticResource FontSizeSubtitle}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="FaturaYönetim"
+                               Style="{StaticResource AppSubtitle}"
+                               Foreground="{DynamicResource SidebarTextBrush}"
+                               Margin="0,12,0,0" />
+                    <TextBlock Text="Sipariş ve fatura takibi"
+                               Style="{StaticResource AppCaption}"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="8,8,8,16">
+                    <Border Padding="12,10"
+                            Margin="0,0,0,8"
+                            Background="{DynamicResource SidebarHoverBrush}"
+                            CornerRadius="{StaticResource RadiusCard}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding KullaniciAdi}"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource SidebarTextBrush}" />
+                            <TextBlock Text="{Binding KullaniciRolMetni}"
+                                       Style="{StaticResource AppCaption}"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Button Style="{StaticResource SidebarGhostButton}"
+                            Command="{Binding CikisCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Width="{StaticResource IconSize}"
+                                                     Height="{StaticResource IconSize}"
+                                                     VerticalAlignment="Center"
+                                                     Kind="Logout"
+                                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <TextBlock Text="Çıkış"
+                                       Style="{StaticResource AppCaption}"
+                                       Margin="{StaticResource Gap12Left}"
+                                       VerticalAlignment="Center"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource SidebarGhostButton}"
+                            Command="{Binding ToggleThemeCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Width="{StaticResource IconSize}"
+                                                     Height="{StaticResource IconSize}"
+                                                     VerticalAlignment="Center"
+                                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                     Kind="{Binding ThemeIconKind}" />
+                            <TextBlock Text="{Binding ThemeToggleText}"
+                                       Style="{StaticResource AppCaption}"
+                                       Margin="{StaticResource Gap12Left}"
+                                       VerticalAlignment="Center"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel Margin="4,8,4,0">
+                    <controls:SidebarNavItem Label="Ana sayfa"
+                                             OutlineKind="ViewDashboardOutline"
+                                             FilledKind="ViewDashboard"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="Dashboard"
+                                             IsActive="{Binding CurrentNavKey, Converter={StaticResource EqualityConverter}, ConverterParameter=Dashboard}" />
+                    <controls:SidebarNavItem Label="Müşteriler"
+                                             OutlineKind="AccountGroupOutline"
+                                             FilledKind="AccountGroup"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="Musteriler"
+                                             IsActive="{Binding CurrentNavKey, Converter={StaticResource EqualityConverter}, ConverterParameter=Musteriler}" />
+                    <controls:SidebarNavItem Label="Ürünler / Stok"
+                                             OutlineKind="PackageVariantClosed"
+                                             FilledKind="PackageVariant"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="Urunler"
+                                             IsActive="{Binding CurrentNavKey, Converter={StaticResource EqualityConverter}, ConverterParameter=Urunler}" />
+                    <controls:SidebarNavItem Label="Siparişler"
+                                             OutlineKind="CartOutline"
+                                             FilledKind="Cart"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="Siparisler"
+                                             IsActive="{Binding CurrentNavKey, Converter={StaticResource EqualityConverter}, ConverterParameter=Siparisler}" />
+                    <controls:SidebarNavItem Label="Faturalar"
+                                             OutlineKind="FileDocumentOutline"
+                                             FilledKind="FileDocument"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="Faturalar"
+                                             IsActive="{Binding CurrentNavKey, Converter={StaticResource EqualityConverter}, ConverterParameter=Faturalar}" />
+                    <controls:SidebarNavItem Label="Raporlar"
+                                             OutlineKind="ChartBoxOutline"
+                                             FilledKind="ChartBar"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="Raporlar"
+                                             IsActive="{Binding CurrentNavKey, Converter={StaticResource EqualityConverter}, ConverterParameter=Raporlar}" />
+                    <controls:SidebarNavItem Label="{Binding KullanicilarNavLabel}"
+                                             OutlineKind="AccountOutline"
+                                             FilledKind="Account"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="Kullanicilar"
+                                             IsActive="{Binding CurrentNavKey, Converter={StaticResource EqualityConverter}, ConverterParameter=Kullanicilar}" />
+                    <controls:SidebarNavItem Label="Yedek"
+                                             OutlineKind="DatabaseOutline"
+                                             FilledKind="Database"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="Yedek"
+                                             IsActive="{Binding CurrentNavKey, Converter={StaticResource EqualityConverter}, ConverterParameter=Yedek}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <DockPanel Grid.Column="1" Background="{DynamicResource AppBackgroundBrush}">
+            <Border DockPanel.Dock="Top" Padding="24,24,24,16" Background="Transparent">
+                <TextBlock Style="{StaticResource AppPageTitle}" Text="{Binding CurrentTitle}" />
+            </Border>
+
+            <ContentControl Content="{Binding CurrentView}"
+                            Margin="{StaticResource PageMargin}" />
+        </DockPanel>
+        </Grid>
+
+        <ContentControl Visibility="{Binding IsAuthenticated, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+            <views:LoginView DataContext="{Binding Login}" />
+        </ContentControl>
+    </Grid>
+</Window>

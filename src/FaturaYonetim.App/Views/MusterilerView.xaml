@@ -1,0 +1,149 @@
+<UserControl x:Class="FaturaYonetim.App.Views.MusterilerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="360" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource AppCard}" Margin="0,0,16,0">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="{StaticResource Gap12Bottom}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Grid.Column="0"
+                             Style="{StaticResource AppTextBox}"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Ad, telefon, e-posta veya vergi no" />
+
+                    <Button Grid.Column="1"
+                            Margin="{StaticResource Gap12Left}"
+                            Style="{StaticResource AppPrimaryButton}"
+                            Command="{Binding YeniCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Plus" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Yeni" Margin="{StaticResource Gap8Left}" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Column="2"
+                            Margin="{StaticResource Gap8Left}"
+                            Style="{StaticResource AppSecondaryButton}"
+                            Command="{Binding SilCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="DeleteOutline" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Sil" Margin="{StaticResource Gap8Left}" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <TextBlock DockPanel.Dock="Bottom"
+                           Style="{StaticResource AppCaption}"
+                           Margin="0,8,0,0"
+                           Text="{Binding KayitSayisi, StringFormat='{}{0} kayıt'}" />
+
+                <Grid>
+                    <DataGrid Style="{StaticResource AppDataGrid}"
+                              ItemsSource="{Binding Musteriler}"
+                              SelectedItem="{Binding SelectedMusteri}"
+                              Visibility="{Binding KayitSayisi, Converter={StaticResource HasItemsToVisibilityConverter}}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ad" Binding="{Binding Ad}" Width="*" />
+                            <DataGridTextColumn Header="Soyad / Ünvan" Binding="{Binding SoyadUnvan}" Width="1.2*" />
+                            <DataGridTextColumn Header="Telefon" Binding="{Binding TelNo}" Width="120" />
+                            <DataGridTextColumn Header="E-posta" Binding="{Binding Email}" Width="160" />
+                            <DataGridTextColumn Header="Vergi No" Binding="{Binding VergiNo}" Width="110" />
+                            <DataGridTextColumn Header="Vergi Dairesi" Binding="{Binding VergiDairesi}" Width="130" />
+                            <DataGridTextColumn Header="Kayıt" Binding="{Binding OlusturmaTarihi, StringFormat=dd.MM.yyyy}" Width="90" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                MaxWidth="320"
+                                Visibility="{Binding KayitSayisi, Converter={StaticResource EmptyToVisibilityConverter}}">
+                        <materialDesign:PackIcon Kind="AccountGroupOutline"
+                                                 Width="{StaticResource IconSizeLg}"
+                                                 Height="{StaticResource IconSizeLg}"
+                                                 Foreground="{DynamicResource BrandBrush}"
+                                                 HorizontalAlignment="Center" />
+                        <TextBlock Style="{StaticResource AppSubtitle}"
+                                   Text="Kayıtlı müşteri yok"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   Margin="0,12,0,8" />
+                        <TextBlock Style="{StaticResource AppBody}"
+                                   Text="Sağdaki formdan ilk müşteriyi ekleyin. Liste burada görünecek."
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource AppCard}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource AppSubtitle}"
+                               Text="{Binding FormBaslik}"
+                               Margin="{StaticResource Gap16Bottom}" />
+
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding FormAd, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Ad *"
+                             Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding FormSoyadUnvan, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Soyad / Ünvan *"
+                             Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding FormTelNo, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Telefon"
+                             Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding FormEmail, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="E-posta"
+                             Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding FormVergiNo, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Vergi No (10 veya 11 hane)"
+                             Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding FormVergiDairesi, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Vergi Dairesi"
+                             Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBox Style="{StaticResource AppMultilineTextBox}"
+                             Text="{Binding FormAdres, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Adres"
+                             Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBlock Text="{Binding ValidationMessage}"
+                               Foreground="{DynamicResource DangerBrush}"
+                               FontSize="{StaticResource FontSizeCaption}"
+                               TextWrapping="Wrap"
+                               Margin="{StaticResource Gap12Bottom}" />
+
+                    <Button Content="{Binding KaydetMetni}"
+                            Command="{Binding KaydetCommand}"
+                            Style="{StaticResource AppPrimaryButton}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}"
+                               Text="* zorunlu alan"
+                               Margin="0,12,0,0" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

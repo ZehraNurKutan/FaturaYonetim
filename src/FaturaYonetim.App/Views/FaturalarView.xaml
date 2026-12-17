@@ -1,0 +1,160 @@
+<UserControl x:Class="FaturaYonetim.App.Views.FaturalarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="420" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource AppCard}" Margin="0,0,16,0">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="{StaticResource Gap12Bottom}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Fatura no veya müşteri" />
+
+                    <ComboBox Grid.Column="1"
+                              Style="{StaticResource AppComboBox}"
+                              Margin="{StaticResource Gap12Left}"
+                              ItemsSource="{Binding OdemeFiltreleri}"
+                              SelectedItem="{Binding SeciliOdemeFiltresi}"
+                              DisplayMemberPath="Ad" />
+
+                    <Button Grid.Column="2"
+                            Margin="{StaticResource Gap8Left}"
+                            Style="{StaticResource AppSecondaryButton}"
+                            Command="{Binding SilCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="DeleteOutline" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Sil" Margin="{StaticResource Gap8Left}" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <TextBlock DockPanel.Dock="Bottom"
+                           Style="{StaticResource AppCaption}"
+                           Margin="0,8,0,0"
+                           Text="{Binding KayitSayisi, StringFormat='{}{0} fatura'}" />
+
+                <Grid>
+                    <DataGrid Style="{StaticResource AppDataGrid}"
+                              ItemsSource="{Binding Faturalar}"
+                              SelectedItem="{Binding SelectedFatura}"
+                              Visibility="{Binding KayitSayisi, Converter={StaticResource HasItemsToVisibilityConverter}}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Fatura no" Binding="{Binding FaturaNo}" Width="130" />
+                            <DataGridTextColumn Header="Müşteri" Binding="{Binding Siparis.Musteri.TamAd}" Width="*" />
+                            <DataGridTextColumn Header="Tarih" Binding="{Binding FaturaTarihi, StringFormat=dd.MM.yyyy}" Width="90" />
+                            <DataGridTextColumn Header="Ödeme" Binding="{Binding OdemeDurumu, Converter={StaticResource OdemeDurumuConverter}}" Width="90" />
+                            <DataGridTextColumn Header="Genel toplam" Binding="{Binding GenelToplam, StringFormat=N2}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                MaxWidth="320"
+                                Visibility="{Binding KayitSayisi, Converter={StaticResource EmptyToVisibilityConverter}}">
+                        <materialDesign:PackIcon Kind="FileDocumentOutline"
+                                                 Width="{StaticResource IconSizeLg}"
+                                                 Height="{StaticResource IconSizeLg}"
+                                                 Foreground="{DynamicResource BrandBrush}"
+                                                 HorizontalAlignment="Center" />
+                        <TextBlock Style="{StaticResource AppSubtitle}"
+                                   Text="Henüz fatura yok"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   Margin="0,12,0,8" />
+                        <TextBlock Style="{StaticResource AppBody}"
+                                   Text="Sağdaki listeden faturalanmamış bir sipariş seçip fatura oluşturun."
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource AppCard}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource AppSubtitle}"
+                               Text="Siparişten fatura"
+                               Margin="{StaticResource Gap16Bottom}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}" Text="Faturalanmamış sipariş" Margin="0,0,0,4" />
+                    <ComboBox Style="{StaticResource AppComboBox}"
+                              ItemsSource="{Binding FaturalanabilirSiparisler}"
+                              SelectedItem="{Binding SeciliSiparis}"
+                              DisplayMemberPath="Ad"
+                              Margin="{StaticResource Gap12Bottom}" />
+
+                    <Button Content="Fatura oluştur"
+                            Command="{Binding FaturaOlusturCommand}"
+                            Style="{StaticResource AppPrimaryButton}"
+                            Margin="{StaticResource Gap16Bottom}" />
+
+                    <Border BorderBrush="{DynamicResource AppBorderBrush}"
+                            BorderThickness="0,1,0,0"
+                            Padding="0,16,0,0"
+                            Visibility="{Binding HasDetay, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource AppSubtitle}"
+                                       Text="{Binding DetayFaturaNo}"
+                                       Margin="{StaticResource Gap8Bottom}" />
+                            <TextBlock Style="{StaticResource AppBody}" Text="{Binding DetayMusteri}" />
+                            <TextBlock Style="{StaticResource AppCaption}"
+                                       Text="{Binding DetayTarih, StringFormat=Tarih: {0}}"
+                                       Margin="{StaticResource Gap12Bottom}" />
+
+                            <DataGrid Style="{StaticResource AppDataGrid}"
+                                      ItemsSource="{Binding Kalemler}"
+                                      Height="160"
+                                      Margin="{StaticResource Gap12Bottom}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Ürün" Binding="{Binding UrunAdi}" Width="*" />
+                                    <DataGridTextColumn Header="Miktar" Binding="{Binding Miktar, StringFormat=0.##}" Width="60" />
+                                    <DataGridTextColumn Header="KDV" Binding="{Binding KdvOrani, StringFormat=N0}" Width="50" />
+                                    <DataGridTextColumn Header="Tutar" Binding="{Binding AraToplam, StringFormat=N2}" Width="70" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <TextBlock Style="{StaticResource AppCaption}" Text="{Binding DetayAraToplam, StringFormat=Ara toplam: {0}}" />
+                            <TextBlock Style="{StaticResource AppCaption}" Text="{Binding DetayKdv, StringFormat=KDV: {0}}" />
+                            <TextBlock Style="{StaticResource AppSubtitle}"
+                                       Text="{Binding DetayGenelToplam, StringFormat=Genel toplam: {0}}"
+                                       Margin="0,8,0,16" />
+
+                            <TextBlock Style="{StaticResource AppCaption}" Text="Ödeme durumu" Margin="0,0,0,4" />
+                            <ComboBox Style="{StaticResource AppComboBox}"
+                                      ItemsSource="{Binding OdemeSecenekleri}"
+                                      SelectedValue="{Binding FormOdemeDurumu}"
+                                      SelectedValuePath="Deger"
+                                      DisplayMemberPath="Ad"
+                                      Margin="{StaticResource Gap12Bottom}" />
+
+                            <Button Content="Ödemeyi kaydet"
+                                    Command="{Binding OdemeGuncelleCommand}"
+                                    Style="{StaticResource AppSecondaryButton}"
+                                    Margin="{StaticResource Gap8Bottom}" />
+
+                            <Button Command="{Binding PdfAktarCommand}"
+                                    Style="{StaticResource AppPrimaryButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="FilePdfBox" Width="18" Height="18" VerticalAlignment="Center" />
+                                    <TextBlock Text="PDF dışa aktar" Margin="{StaticResource Gap8Left}" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,205 @@
+<UserControl x:Class="FaturaYonetim.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <UniformGrid Columns="4" Margin="0,0,0,4">
+                <Border Style="{StaticResource AppCard}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource AppKpiLabel}" Text="Bugünkü sipariş" />
+                        <TextBlock Style="{StaticResource AppKpiValue}"
+                                   Text="{Binding BugunSiparisAdedi}"
+                                   Margin="0,6,0,4" />
+                        <TextBlock Style="{StaticResource AppCaption}"
+                                   Text="{Binding BugunCiro, StringFormat={}{0:N2} ₺ ciro}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AppCard}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource AppKpiLabel}" Text="Bekleyen tahsilat" />
+                        <TextBlock Style="{StaticResource AppKpiValue}"
+                                   Text="{Binding BekleyenFaturaTutari, StringFormat={}{0:N2} ₺}"
+                                   Margin="0,6,0,4" />
+                        <TextBlock Style="{StaticResource AppCaption}"
+                                   Text="{Binding BekleyenFaturaAdedi, StringFormat={}{0} açık fatura}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AppCard}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource AppKpiLabel}" Text="Açık sipariş" />
+                        <TextBlock Style="{StaticResource AppKpiValue}"
+                                   Text="{Binding AcikSiparisAdedi}"
+                                   Margin="0,6,0,4" />
+                        <TextBlock Style="{StaticResource AppCaption}" Text="İptal ve tamamlanan hariç" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AppCard}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource AppKpiLabel}" Text="Kritik stok" />
+                        <TextBlock Text="{Binding KritikStokAdedi}" Margin="0,6,0,4">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource AppKpiValue}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasKritikStok}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource AppCaption}"
+                                   Text="{Binding ToplamUrun, StringFormat={}{0} ürün kaydı}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Grid Margin="0,4,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource AppCard}" Margin="0,0,12,0" MinHeight="260">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top"
+                                   Style="{StaticResource AppSubtitle}"
+                                   Text="Son siparişler"
+                                   Margin="{StaticResource Gap16Bottom}" />
+
+                        <ItemsControl ItemsSource="{Binding SonSiparisler}"
+                                      Visibility="{Binding HasSonSiparis, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Baslik}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource AppTextBrush}" />
+                                            <TextBlock Style="{StaticResource AppCaption}"
+                                                       Text="{Binding Alt}"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding Tutar, StringFormat={}{0:N2} ₺}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource AppTextBrush}"
+                                                       HorizontalAlignment="Right" />
+                                            <TextBlock Style="{StaticResource AppCaption}"
+                                                       Text="{Binding Durum}"
+                                                       HorizontalAlignment="Right"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <StackPanel VerticalAlignment="Center"
+                                    HorizontalAlignment="Center"
+                                    Visibility="{Binding HasSonSiparis, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                            <materialDesign:PackIcon Kind="CartOutline"
+                                                     Width="{StaticResource IconSizeLg}"
+                                                     Height="{StaticResource IconSizeLg}"
+                                                     Foreground="{DynamicResource BrandBrush}"
+                                                     HorizontalAlignment="Center" />
+                            <TextBlock Style="{StaticResource AppCaption}"
+                                       Text="Henüz sipariş yok"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource AppCard}" MinHeight="260">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top"
+                                   Style="{StaticResource AppSubtitle}"
+                                   Text="Son faturalar"
+                                   Margin="{StaticResource Gap16Bottom}" />
+
+                        <ItemsControl ItemsSource="{Binding SonFaturalar}"
+                                      Visibility="{Binding HasSonFatura, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Baslik}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource AppTextBrush}" />
+                                            <TextBlock Style="{StaticResource AppCaption}"
+                                                       Text="{Binding Alt}"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding Tutar, StringFormat={}{0:N2} ₺}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource AppTextBrush}"
+                                                       HorizontalAlignment="Right" />
+                                            <TextBlock Style="{StaticResource AppCaption}"
+                                                       Text="{Binding Durum}"
+                                                       HorizontalAlignment="Right"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <StackPanel VerticalAlignment="Center"
+                                    HorizontalAlignment="Center"
+                                    Visibility="{Binding HasSonFatura, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                            <materialDesign:PackIcon Kind="FileDocumentOutline"
+                                                     Width="{StaticResource IconSizeLg}"
+                                                     Height="{StaticResource IconSizeLg}"
+                                                     Foreground="{DynamicResource BrandBrush}"
+                                                     HorizontalAlignment="Center" />
+                            <TextBlock Style="{StaticResource AppCaption}"
+                                       Text="Henüz fatura yok"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource AppCard}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
+                               Style="{StaticResource AppSubtitle}"
+                               Text="Kritik stok"
+                               Margin="{StaticResource Gap16Bottom}" />
+
+                    <DataGrid Style="{StaticResource AppDataGrid}"
+                              ItemsSource="{Binding KritikStoklar}"
+                              MaxHeight="280"
+                              Visibility="{Binding HasKritikListe, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ürün" Binding="{Binding UrunAdi}" Width="*" />
+                            <DataGridTextColumn Header="Birim" Binding="{Binding Birim}" Width="80" />
+                            <DataGridTextColumn Header="Stok" Binding="{Binding StokMiktari, StringFormat=0.##}" Width="90" />
+                            <DataGridTextColumn Header="Kritik seviye" Binding="{Binding KritikSeviye, StringFormat=0.##}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Style="{StaticResource AppCaption}"
+                               Text="Kritik seviyenin altına düşen ürün yok."
+                               VerticalAlignment="Center"
+                               Visibility="{Binding HasKritikListe, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                </DockPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

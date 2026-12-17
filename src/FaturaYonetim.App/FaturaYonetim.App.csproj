@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>FaturaYonetim.App</RootNamespace>
+    <ApplicationTitle>Fatura / Sipariş Yönetimi</ApplicationTitle>
+    <AssemblyName>FaturaYonetim</AssemblyName>
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="MaterialDesignThemes" Version="5.2.1" />
+    <PackageReference Include="MaterialDesignColors" Version="5.2.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.11" />
+    <PackageReference Include="QuestPDF" Version="2024.12.3" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.0-rc5.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FaturaYonetim.Core\FaturaYonetim.Core.csproj" />
+    <ProjectReference Include="..\FaturaYonetim.Data\FaturaYonetim.Data.csproj" />
+    <ProjectReference Include="..\FaturaYonetim.Services\FaturaYonetim.Services.csproj" />
+  </ItemGroup>
+</Project>

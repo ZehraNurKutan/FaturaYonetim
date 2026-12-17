@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      Light defaults. Dark values are applied by ThemeManager (animated).
+      Neutral scale: Background, Sidebar, Surface, Hover, Border, Muted, Secondary, Primary.
+      Brand is used only for active/accent: nav rail, primary buttons, focused inputs.
+    -->
+    <SolidColorBrush x:Key="BrandBrush" Color="#1A5A68" />
+    <SolidColorBrush x:Key="BrandStrongBrush" Color="#134650" />
+    <SolidColorBrush x:Key="BrandSoftBrush" Color="#E3EEF0" />
+    <SolidColorBrush x:Key="OnBrandBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#B42318" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#B54708" />
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#F8E8D0" />
+
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F6F5F2" />
+    <SolidColorBrush x:Key="AppSidebarBrush" Color="#EEEDE8" />
+    <SolidColorBrush x:Key="AppSurfaceBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AppHoverBrush" Color="#E4E2DB" />
+    <SolidColorBrush x:Key="AppBorderBrush" Color="#D4D0C8" />
+    <SolidColorBrush x:Key="AppMutedTextBrush" Color="#7A756C" />
+    <SolidColorBrush x:Key="AppSecondaryTextBrush" Color="#534F49" />
+    <SolidColorBrush x:Key="AppTextBrush" Color="#1C1916" />
+
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#EEEDE8" />
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="#1C1916" />
+    <SolidColorBrush x:Key="SidebarMutedBrush" Color="#534F49" />
+    <SolidColorBrush x:Key="SidebarHoverBrush" Color="#E4E2DB" />
+    <SolidColorBrush x:Key="SidebarActiveBackgroundBrush" Color="#E3EEF0" />
+    <SolidColorBrush x:Key="SidebarActiveTextBrush" Color="#1A5A68" />
+</ResourceDictionary>

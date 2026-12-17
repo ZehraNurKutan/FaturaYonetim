@@ -1,0 +1,199 @@
+<UserControl x:Class="FaturaYonetim.App.Views.SiparislerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="420" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource AppCard}" Margin="0,0,16,0">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="{StaticResource Gap12Bottom}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Müşteri veya sipariş no" />
+
+                    <ComboBox Grid.Column="1"
+                              Style="{StaticResource AppComboBox}"
+                              Margin="{StaticResource Gap12Left}"
+                              ItemsSource="{Binding DurumFiltreleri}"
+                              SelectedItem="{Binding SeciliDurumFiltresi}"
+                              DisplayMemberPath="Ad" />
+
+                    <Button Grid.Column="2"
+                            Margin="{StaticResource Gap12Left}"
+                            Style="{StaticResource AppPrimaryButton}"
+                            Command="{Binding YeniCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Plus" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Yeni" Margin="{StaticResource Gap8Left}" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Column="3"
+                            Margin="{StaticResource Gap8Left}"
+                            Style="{StaticResource AppSecondaryButton}"
+                            Command="{Binding SilCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="DeleteOutline" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Sil" Margin="{StaticResource Gap8Left}" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <TextBlock DockPanel.Dock="Bottom"
+                           Style="{StaticResource AppCaption}"
+                           Margin="0,8,0,0"
+                           Text="{Binding KayitSayisi, StringFormat='{}{0} sipariş'}" />
+
+                <Grid>
+                    <DataGrid Style="{StaticResource AppDataGrid}"
+                              ItemsSource="{Binding Siparisler}"
+                              SelectedItem="{Binding SelectedSiparis}"
+                              Visibility="{Binding KayitSayisi, Converter={StaticResource HasItemsToVisibilityConverter}}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="No" Binding="{Binding Id}" Width="50" />
+                            <DataGridTextColumn Header="Müşteri" Binding="{Binding Musteri.TamAd}" Width="*" />
+                            <DataGridTextColumn Header="Tarih" Binding="{Binding SiparisTarihi, StringFormat=dd.MM.yyyy}" Width="90" />
+                            <DataGridTextColumn Header="Teslim" Binding="{Binding TeslimTarihi, StringFormat=dd.MM.yyyy}" Width="90" />
+                            <DataGridTextColumn Header="Durum" Binding="{Binding Durum, Converter={StaticResource SiparisDurumuConverter}}" Width="110" />
+                            <DataGridTextColumn Header="Toplam" Binding="{Binding ToplamTutar, StringFormat=N2}" Width="90" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                MaxWidth="320"
+                                Visibility="{Binding KayitSayisi, Converter={StaticResource EmptyToVisibilityConverter}}">
+                        <materialDesign:PackIcon Kind="CartOutline"
+                                                 Width="{StaticResource IconSizeLg}"
+                                                 Height="{StaticResource IconSizeLg}"
+                                                 Foreground="{DynamicResource BrandBrush}"
+                                                 HorizontalAlignment="Center" />
+                        <TextBlock Style="{StaticResource AppSubtitle}"
+                                   Text="Henüz sipariş yok"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   Margin="0,12,0,8" />
+                        <TextBlock Style="{StaticResource AppBody}"
+                                   Text="Sağdaki formdan müşteri seçip ürün satırları ekleyerek ilk siparişi oluşturun."
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource AppCard}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource AppSubtitle}"
+                               Text="{Binding FormBaslik}"
+                               Margin="{StaticResource Gap16Bottom}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}" Text="Müşteri *" Margin="0,0,0,4" />
+                    <ComboBox Style="{StaticResource AppComboBox}"
+                              ItemsSource="{Binding Musteriler}"
+                              SelectedItem="{Binding FormMusteri}"
+                              DisplayMemberPath="TamAd"
+                              IsEnabled="{Binding IsYeni}"
+                              Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}" Text="Teslim tarihi" Margin="0,0,0,4" />
+                    <DatePicker SelectedDate="{Binding FormTeslimTarihi}"
+                                IsEnabled="{Binding IsYeni}"
+                                Margin="{StaticResource Gap12Bottom}"
+                                Height="36" />
+
+                    <StackPanel Visibility="{Binding IsYeni, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource AppCaption}" Text="Durum" Margin="0,0,0,4" />
+                        <ComboBox Style="{StaticResource AppComboBox}"
+                                  ItemsSource="{Binding DurumSecenekleri}"
+                                  SelectedValue="{Binding FormDurum}"
+                                  SelectedValuePath="Deger"
+                                  DisplayMemberPath="Ad"
+                                  Margin="{StaticResource Gap12Bottom}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding IsYeni, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource AppCaption}" Text="Ürün ekle" Margin="0,0,0,4" />
+                        <ComboBox Style="{StaticResource AppComboBox}"
+                                  ItemsSource="{Binding Urunler}"
+                                  SelectedItem="{Binding SeciliUrun}"
+                                  DisplayMemberPath="UrunAdi"
+                                  Margin="{StaticResource Gap8Bottom}" />
+                        <TextBlock Style="{StaticResource AppCaption}"
+                                   Margin="0,0,0,8">
+                            <TextBlock.Text>
+                                <Binding Path="SeciliUrun.StokMiktari" StringFormat="Stok: {0:0.##}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <Grid Margin="{StaticResource Gap12Bottom}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource AppTextBox}"
+                                     Text="{Binding FormMiktar, UpdateSourceTrigger=PropertyChanged}"
+                                     Tag="Miktar" />
+                            <Button Grid.Column="1"
+                                    Margin="{StaticResource Gap8Left}"
+                                    Style="{StaticResource AppSecondaryButton}"
+                                    Command="{Binding SatirEkleCommand}"
+                                    Content="Satır ekle" />
+                        </Grid>
+                    </StackPanel>
+
+                    <DataGrid Style="{StaticResource AppDataGrid}"
+                              ItemsSource="{Binding Kalemler}"
+                              AutoGenerateColumns="False"
+                              Height="180"
+                              Margin="{StaticResource Gap12Bottom}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ürün" Binding="{Binding UrunAdi}" Width="*" />
+                            <DataGridTextColumn Header="Miktar" Binding="{Binding Miktar, StringFormat=0.##}" Width="60" />
+                            <DataGridTextColumn Header="Fiyat" Binding="{Binding BirimFiyat, StringFormat=N2}" Width="70" />
+                            <DataGridTextColumn Header="Tutar" Binding="{Binding AraToplam, StringFormat=N2}" Width="70" />
+                            <DataGridTemplateColumn Width="40">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource AppSecondaryButton}"
+                                                Padding="6,2"
+                                                MinHeight="28"
+                                                Command="{Binding DataContext.SatirSilCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                Visibility="{Binding DataContext.IsYeni, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                Content="×" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Style="{StaticResource AppSubtitle}"
+                               Text="{Binding ToplamMetni, StringFormat=Toplam: {0}}"
+                               Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBlock Text="{Binding ValidationMessage}"
+                               Foreground="{DynamicResource DangerBrush}"
+                               FontSize="{StaticResource FontSizeCaption}"
+                               TextWrapping="Wrap"
+                               Margin="{StaticResource Gap12Bottom}" />
+
+                    <Button Content="{Binding KaydetMetni}"
+                            Command="{Binding KaydetCommand}"
+                            Style="{StaticResource AppPrimaryButton}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

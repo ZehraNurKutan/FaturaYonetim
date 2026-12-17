@@ -1,0 +1,63 @@
+<Application x:Class="FaturaYonetim.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:converters="clr-namespace:FaturaYonetim.App.Converters"
+             xmlns:viewModels="clr-namespace:FaturaYonetim.App.ViewModels"
+             xmlns:views="clr-namespace:FaturaYonetim.App.Views"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!--
+              Sözlükler tek katmanda birleştirilir. Theme.xaml gibi iç içe MergedDictionaries
+              StaticResource çözümlemesini kırar (StaticResourceHolder).
+              Sıra önemli: token'lar (renk/boşluk/tipografi) stillerden önce gelmeli.
+            -->
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Light" PrimaryColor="Teal" SecondaryColor="Amber" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
+                <ResourceDictionary Source="Themes/AppBrushes.xaml" />
+                <ResourceDictionary Source="Themes/Spacing.xaml" />
+                <ResourceDictionary Source="Themes/Typography.xaml" />
+                <ResourceDictionary Source="Themes/Controls.xaml" />
+                <ResourceDictionary Source="Themes/SidebarStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <converters:EqualityConverter x:Key="EqualityConverter" />
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+            <converters:CountToVisibilityConverter x:Key="EmptyToVisibilityConverter" />
+            <converters:CountToVisibilityConverter x:Key="HasItemsToVisibilityConverter" Invert="True" />
+            <converters:SiparisDurumuConverter x:Key="SiparisDurumuConverter" />
+            <converters:OdemeDurumuConverter x:Key="OdemeDurumuConverter" />
+            <converters:KullaniciRolConverter x:Key="KullaniciRolConverter" />
+            <converters:AktifDurumuConverter x:Key="AktifDurumuConverter" />
+
+            <DataTemplate DataType="{x:Type viewModels:DashboardViewModel}">
+                <views:DashboardView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:MusterilerViewModel}">
+                <views:MusterilerView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:UrunlerViewModel}">
+                <views:UrunlerView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:SiparislerViewModel}">
+                <views:SiparislerView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:FaturalarViewModel}">
+                <views:FaturalarView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:RaporlarViewModel}">
+                <views:RaporlarView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:KullanicilarViewModel}">
+                <views:KullanicilarView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:YedeklerViewModel}">
+                <views:YedeklerView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

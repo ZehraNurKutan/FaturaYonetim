@@ -1,0 +1,94 @@
+<UserControl x:Class="FaturaYonetim.App.Views.YedeklerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="720" HorizontalAlignment="Left">
+            <Border Style="{StaticResource AppCard}" Margin="{StaticResource Gap16Bottom}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource AppSubtitle}"
+                               Text="Kayıtlı veri"
+                               Margin="{StaticResource Gap16Bottom}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}" Text="Dosya yolu" />
+                    <TextBlock Style="{StaticResource AppBody}"
+                               Text="{Binding VeritabaniYolu}"
+                               TextWrapping="Wrap"
+                               Margin="{StaticResource Gap12Bottom}" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource AppCaption}" Text="Boyut" />
+                            <TextBlock Style="{StaticResource AppSubtitle}" Text="{Binding BoyutMetni}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Style="{StaticResource AppCaption}" Text="Son değişiklik" />
+                            <TextBlock Style="{StaticResource AppSubtitle}" Text="{Binding SonDegisiklikMetni}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <UniformGrid Columns="2">
+                <Border Style="{StaticResource AppCard}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <materialDesign:PackIcon Kind="DatabaseExportOutline"
+                                                 Width="{StaticResource IconSizeLg}"
+                                                 Height="{StaticResource IconSizeLg}"
+                                                 Foreground="{DynamicResource BrandBrush}" />
+                        <TextBlock Style="{StaticResource AppSubtitle}"
+                                   Text="Yedek al"
+                                   Margin="0,12,0,8" />
+                        <TextBlock Style="{StaticResource AppBody}"
+                                   Text="Müşteri, ürün, sipariş, fatura ve kullanıcı kayıtlarının kopyasını bir dosyaya kaydeder."
+                                   Margin="{StaticResource Gap16Bottom}" />
+                        <Button Style="{StaticResource AppPrimaryButton}"
+                                Command="{Binding YedekAlCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ContentSaveOutline" Width="16" Height="16" VerticalAlignment="Center" />
+                                <TextBlock Text="Yedek al" Margin="{StaticResource Gap8Left}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AppCard}">
+                    <StackPanel>
+                        <materialDesign:PackIcon Kind="DatabaseImportOutline"
+                                                 Width="{StaticResource IconSizeLg}"
+                                                 Height="{StaticResource IconSizeLg}"
+                                                 Foreground="{DynamicResource BrandBrush}" />
+                        <TextBlock Style="{StaticResource AppSubtitle}"
+                                   Text="Geri yükle"
+                                   Margin="0,12,0,8" />
+                        <TextBlock Style="{StaticResource AppBody}"
+                                   Text="Seçilen yedek mevcut verinin üzerine yazılır. Yalnızca yönetici yapabilir. Uygulama kapanır."
+                                   Margin="{StaticResource Gap16Bottom}" />
+                        <Button Style="{StaticResource AppSecondaryButton}"
+                                Command="{Binding GeriYukleCommand}"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Restore" Width="16" Height="16" VerticalAlignment="Center" />
+                                <TextBlock Text="Yedekten yükle" Margin="{StaticResource Gap8Left}" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Style="{StaticResource AppCaption}"
+                                   Text="Geri yükleme için yönetici oturumu gerekir."
+                                   Visibility="{Binding IsAdmin, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <TextBlock Style="{StaticResource AppCaption}"
+                       Text="{Binding SonIslemMesaji}"
+                       Margin="0,16,0,0"
+                       TextWrapping="Wrap"
+                       Visibility="{Binding SonIslemMesaji, Converter={StaticResource NullToVisibilityConverter}}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

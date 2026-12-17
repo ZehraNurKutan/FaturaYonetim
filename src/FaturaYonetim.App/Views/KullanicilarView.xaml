@@ -1,0 +1,162 @@
+<UserControl x:Class="FaturaYonetim.App.Views.KullanicilarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="360" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource AppCard}" Margin="0,0,16,0">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="{StaticResource Gap12Bottom}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Kullanıcı adı veya ad soyad" />
+
+                    <Button Grid.Column="1"
+                            Margin="{StaticResource Gap12Left}"
+                            Style="{StaticResource AppPrimaryButton}"
+                            Command="{Binding YeniCommand}"
+                            Visibility="{Binding GosterListeKomutlari, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Plus" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Yeni" Margin="{StaticResource Gap8Left}" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Column="2"
+                            Margin="{StaticResource Gap8Left}"
+                            Style="{StaticResource AppSecondaryButton}"
+                            Command="{Binding SilCommand}"
+                            Visibility="{Binding GosterListeKomutlari, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="DeleteOutline" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Sil" Margin="{StaticResource Gap8Left}" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <TextBlock DockPanel.Dock="Bottom"
+                           Style="{StaticResource AppCaption}"
+                           Margin="0,8,0,0"
+                           Text="{Binding KayitSayisi, StringFormat='{}{0} kullanıcı'}" />
+
+                <Grid>
+                    <DataGrid Style="{StaticResource AppDataGrid}"
+                              ItemsSource="{Binding Kullanicilar}"
+                              SelectedItem="{Binding SelectedKullanici}"
+                              Visibility="{Binding KayitSayisi, Converter={StaticResource HasItemsToVisibilityConverter}}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Kullanıcı adı" Binding="{Binding KullaniciAdi}" Width="*" />
+                            <DataGridTextColumn Header="Ad soyad" Binding="{Binding AdSoyad}" Width="1.2*" />
+                            <DataGridTextColumn Header="Rol" Binding="{Binding Rol, Converter={StaticResource KullaniciRolConverter}}" Width="100" />
+                            <DataGridTextColumn Header="Durum" Binding="{Binding Aktif, Converter={StaticResource AktifDurumuConverter}}" Width="80" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                MaxWidth="320"
+                                Visibility="{Binding KayitSayisi, Converter={StaticResource EmptyToVisibilityConverter}}">
+                        <materialDesign:PackIcon Kind="AccountOutline"
+                                                 Width="{StaticResource IconSizeLg}"
+                                                 Height="{StaticResource IconSizeLg}"
+                                                 Foreground="{DynamicResource BrandBrush}"
+                                                 HorizontalAlignment="Center" />
+                        <TextBlock Style="{StaticResource AppSubtitle}"
+                                   Text="Kullanıcı yok"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,12,0,8" />
+                        <TextBlock Style="{StaticResource AppBody}"
+                                   Text="Sağdaki formdan yeni kullanıcı ekleyin."
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource AppCard}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource AppSubtitle}"
+                               Text="{Binding FormBaslik}"
+                               Margin="{StaticResource Gap16Bottom}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}" Text="Kullanıcı adı" Margin="0,0,0,4" />
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding FormKullaniciAdi, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Kullanıcı adı *"
+                             Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}" Text="Ad soyad" Margin="0,0,0,4" />
+                    <TextBox Style="{StaticResource AppTextBox}"
+                             Text="{Binding FormAdSoyad, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="Ad soyad *"
+                             Margin="{StaticResource Gap12Bottom}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}" Text="Rol" Margin="0,0,0,4" />
+                    <ComboBox Style="{StaticResource AppComboBox}"
+                              ItemsSource="{Binding RolSecenekleri}"
+                              SelectedValue="{Binding FormRol}"
+                              SelectedValuePath="Deger"
+                              DisplayMemberPath="Ad"
+                              IsEnabled="{Binding IsAdmin}"
+                              Margin="{StaticResource Gap12Bottom}" />
+
+                    <CheckBox Content="Aktif"
+                              IsChecked="{Binding FormAktif}"
+                              IsEnabled="{Binding IsAdmin}"
+                              Foreground="{DynamicResource AppTextBrush}"
+                              Margin="{StaticResource Gap16Bottom}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}"
+                               Text="Mevcut şifre"
+                               Margin="0,0,0,4"
+                               Visibility="{Binding GosterMevcutSifre, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <PasswordBox x:Name="MevcutSifreBox"
+                                 Style="{StaticResource AppPasswordBox}"
+                                 Margin="{StaticResource Gap12Bottom}"
+                                 PasswordChanged="MevcutSifreBox_OnPasswordChanged"
+                                 Visibility="{Binding GosterMevcutSifre, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}"
+                               Text="{Binding SifreEtiketi}"
+                               Margin="0,0,0,4" />
+                    <PasswordBox x:Name="SifreBox"
+                                 Style="{StaticResource AppPasswordBox}"
+                                 Margin="{StaticResource Gap12Bottom}"
+                                 PasswordChanged="SifreBox_OnPasswordChanged" />
+
+                    <TextBlock Style="{StaticResource AppCaption}" Text="Şifre tekrar" Margin="0,0,0,4" />
+                    <PasswordBox x:Name="SifreTekrarBox"
+                                 Style="{StaticResource AppPasswordBox}"
+                                 Margin="{StaticResource Gap12Bottom}"
+                                 PasswordChanged="SifreTekrarBox_OnPasswordChanged" />
+
+                    <TextBlock Text="{Binding ValidationMessage}"
+                               Foreground="{DynamicResource DangerBrush}"
+                               FontSize="{StaticResource FontSizeCaption}"
+                               TextWrapping="Wrap"
+                               Margin="{StaticResource Gap12Bottom}" />
+
+                    <Button Content="{Binding KaydetMetni}"
+                            Command="{Binding KaydetCommand}"
+                            Style="{StaticResource AppPrimaryButton}" />
+
+                    <TextBlock Style="{StaticResource AppCaption}"
+                               Text="Kendi hesabınızı silemez veya pasif yapamazsınız."
+                               Margin="0,12,0,0" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>
