@@ -1,0 +1,244 @@
+using DevExpress.Utils;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Views.Grid;
+
+namespace FaturaYonetim.WinForms.Forms;
+
+internal static class Ui
+{
+    public static readonly Color Lacivert = Color.FromArgb(16, 42, 54);
+    public static readonly Color Teal = Color.FromArgb(26, 90, 104);
+    public static readonly Color Zemin = Color.FromArgb(244, 247, 248);
+    public static readonly Color Cizgi = Color.FromArgb(220, 228, 230);
+    public static readonly Color Yazi = Color.FromArgb(28, 37, 42);
+    public static readonly Color Soluk = Color.FromArgb(96, 110, 116);
+
+    private static readonly Dictionary<string, string> Basliklar = new()
+    {
+        ["Id"] = "No",
+        ["Ad"] = "Ad",
+        ["Unvan"] = "Ünvan",
+        ["Telefon"] = "Telefon",
+        ["Email"] = "E-posta",
+        ["VergiNo"] = "Vergi no",
+        ["VergiDairesi"] = "Vergi dairesi",
+        ["UrunAdi"] = "Ürün",
+        ["Birim"] = "Birim",
+        ["BirimFiyat"] = "Birim fiyat",
+        ["Kdv"] = "KDV %",
+        ["StokMiktari"] = "Stok",
+        ["Kritik"] = "Kritik seviye",
+        ["KritikSeviye"] = "Kritik seviye",
+        ["Durum"] = "Durum",
+        ["Musteri"] = "Müşteri",
+        ["Tarih"] = "Tarih",
+        ["Teslim"] = "Teslim",
+        ["ToplamTutar"] = "Tutar",
+        ["FaturaNo"] = "Fatura no",
+        ["Odeme"] = "Ödeme",
+        ["GenelToplam"] = "Genel toplam",
+        ["UrunId"] = "Ürün no",
+        ["Miktar"] = "Miktar",
+        ["Tutar"] = "Tutar",
+        ["MevcutStok"] = "Stok",
+        ["SonOtuzGunSatis"] = "Son 30 gün",
+        ["TahminiHaftalikSatis"] = "Haftalık tahmin",
+        ["Yontem"] = "Yöntem",
+        ["Oneri"] = "Öneri",
+        ["KullaniciAdi"] = "Kullanıcı adı",
+        ["AdSoyad"] = "Ad soyad",
+        ["Rol"] = "Rol",
+        ["Aktif"] = "Aktif",
+        ["Baslik"] = "Kayıt",
+        ["Alt"] = "Açıklama"
+    };
+
+    private static readonly HashSet<string> ParaAlanlari =
+    [
+        "BirimFiyat", "ToplamTutar", "GenelToplam", "Tutar"
+    ];
+
+    public static void Hata(Exception ex)
+    {
+        var mesaj = ex.InnerException is null ? ex.Message : ex.Message + Environment.NewLine + ex.InnerException.Message;
+        XtraMessageBox.Show(mesaj, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+
+    public static void Bilgi(string mesaj) =>
+        XtraMessageBox.Show(mesaj, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+    public static bool Onay(string mesaj) =>
+        XtraMessageBox.Show(mesaj, "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+
+    public static GridControl Grid(out GridView view)
+    {
+        var grid = new GridControl { Dock = DockStyle.Fill };
+        view = new GridView(grid);
+        grid.MainView = view;
+        grid.ViewCollection.Add(view);
+        view.OptionsBehavior.Editable = false;
+        view.OptionsView.ShowGroupPanel = false;
+        view.OptionsView.ShowIndicator = false;
+        view.OptionsView.ColumnAutoWidth = true;
+        view.OptionsView.EnableAppearanceEvenRow = true;
+        view.OptionsSelection.EnableAppearanceFocusedCell = false;
+        view.RowHeight = 28;
+        view.Appearance.HeaderPanel.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+        view.Appearance.HeaderPanel.ForeColor = Teal;
+        view.Appearance.HeaderPanel.Options.UseFont = true;
+        view.Appearance.HeaderPanel.Options.UseForeColor = true;
+        view.Appearance.Row.Font = new Font("Segoe UI", 9);
+        view.Appearance.Row.Options.UseFont = true;
+        view.Appearance.EvenRow.BackColor = Color.FromArgb(241, 247, 248);
+        view.Appearance.EvenRow.Options.UseBackColor = true;
+        view.Appearance.FocusedRow.BackColor = Color.FromArgb(220, 236, 238);
+        view.Appearance.FocusedRow.ForeColor = Yazi;
+        view.Appearance.FocusedRow.Options.UseBackColor = true;
+        view.Appearance.FocusedRow.Options.UseForeColor = true;
+        return grid;
+    }
+
+    public static void Bitir(GridView view)
+    {
+        foreach (DevExpress.XtraGrid.Columns.GridColumn kolon in view.Columns)
+        {
+            if (Basliklar.TryGetValue(kolon.FieldName, out var baslik))
+            {
+                kolon.Caption = baslik;
+            }
+
+            if (ParaAlanlari.Contains(kolon.FieldName))
+            {
+                kolon.DisplayFormat.FormatType = FormatType.Numeric;
+                kolon.DisplayFormat.FormatString = "N2";
+            }
+        }
+
+        view.BestFitColumns();
+    }
+
+    public static PanelControl Kart(string baslik, string deger, Color vurgu)
+    {
+        var kart = new PanelControl
+        {
+            Dock = DockStyle.Fill,
+            Margin = new Padding(0, 0, 12, 0),
+            Padding = new Padding(16, 12, 16, 12)
+        };
+        kart.Appearance.BackColor = Color.White;
+        kart.Appearance.Options.UseBackColor = true;
+        var degerEtiket = new LabelControl
+        {
+            Text = deger,
+            Dock = DockStyle.Fill,
+            AutoSizeMode = LabelAutoSizeMode.None
+        };
+        degerEtiket.Appearance.Font = new Font("Segoe UI", 16, FontStyle.Bold);
+        degerEtiket.Appearance.ForeColor = vurgu;
+        degerEtiket.Appearance.Options.UseFont = true;
+        degerEtiket.Appearance.Options.UseForeColor = true;
+        var baslikEtiket = new LabelControl
+        {
+            Text = baslik,
+            Dock = DockStyle.Top,
+            AutoSizeMode = LabelAutoSizeMode.Vertical
+        };
+        baslikEtiket.Appearance.Font = new Font("Segoe UI", 9);
+        baslikEtiket.Appearance.ForeColor = Soluk;
+        baslikEtiket.Appearance.Options.UseFont = true;
+        baslikEtiket.Appearance.Options.UseForeColor = true;
+        kart.Controls.Add(degerEtiket);
+        kart.Controls.Add(baslikEtiket);
+        kart.Tag = degerEtiket;
+        return kart;
+    }
+
+    public static void KartYaz(PanelControl kart, string deger)
+    {
+        if (kart.Tag is LabelControl etiket)
+        {
+            etiket.Text = deger;
+        }
+    }
+
+    public static LabelControl Bolum(string text)
+    {
+        var etiket = new LabelControl
+        {
+            Text = text,
+            Dock = DockStyle.Top,
+            AutoSizeMode = LabelAutoSizeMode.Vertical,
+            Padding = new Padding(0, 0, 0, 8)
+        };
+        etiket.Appearance.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+        etiket.Appearance.ForeColor = Lacivert;
+        etiket.Appearance.Options.UseFont = true;
+        etiket.Appearance.Options.UseForeColor = true;
+        return etiket;
+    }
+
+    public static LabelControl Etiket(string text)
+    {
+        var etiket = new LabelControl
+        {
+            Text = text,
+            AutoSizeMode = LabelAutoSizeMode.Vertical,
+            Dock = DockStyle.Top,
+            Padding = new Padding(0, 8, 0, 2)
+        };
+        etiket.Appearance.ForeColor = Soluk;
+        etiket.Appearance.Options.UseForeColor = true;
+        return etiket;
+    }
+
+    public static TextEdit Metin() => new() { Dock = DockStyle.Top, Height = 30 };
+
+    public static void Liste(LookUpEdit kutu, object kaynak, string gorunen, string baslik, string bosMetin)
+    {
+        kutu.Properties.DataSource = kaynak;
+        kutu.Properties.DisplayMember = gorunen;
+        kutu.Properties.ValueMember = "Id";
+        kutu.Properties.NullText = bosMetin;
+        kutu.Properties.ShowHeader = false;
+        kutu.Properties.ShowFooter = false;
+        kutu.Properties.Columns.Clear();
+        kutu.Properties.Columns.Add(new LookUpColumnInfo(gorunen, baslik));
+        kutu.Properties.BestFitMode = BestFitMode.BestFitResizePopup;
+    }
+
+    public static bool Kimlik(object? deger, out int id)
+    {
+        switch (deger)
+        {
+            case int sayi:
+                id = sayi;
+                return true;
+            case long uzun:
+                id = (int)uzun;
+                return true;
+            case short kisa:
+                id = kisa;
+                return true;
+            default:
+                return int.TryParse(deger?.ToString(), out id);
+        }
+    }
+
+    public static SimpleButton Dugme(string text) => new()
+    {
+        Text = text,
+        Height = 34,
+        Dock = DockStyle.Top,
+        Margin = new Padding(0, 6, 0, 0)
+    };
+
+    public static void Birincil(SimpleButton dugme)
+    {
+        dugme.Appearance.BackColor = Teal;
+        dugme.Appearance.ForeColor = Color.White;
+        dugme.Appearance.Options.UseBackColor = true;
+        dugme.Appearance.Options.UseForeColor = true;
+    }
+}
