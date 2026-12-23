@@ -19,7 +19,8 @@ internal sealed class AnaSayfaPanel : XtraUserControl
             Height = 108,
             ColumnCount = 4,
             RowCount = 1,
-            Padding = new Padding(0, 0, 0, 12)
+            Padding = new Padding(0, 0, 0, 12),
+            BackColor = Ui.Zemin
         };
         for (var i = 0; i < 4; i++)
         {
@@ -28,14 +29,14 @@ internal sealed class AnaSayfaPanel : XtraUserControl
 
         var ciro = Ui.Kart("Bugünkü ciro", "—", Ui.Teal);
         var tahsilat = Ui.Kart("Bekleyen tahsilat", "—", Color.FromArgb(166, 92, 42));
-        var acik = Ui.Kart("Açık sipariş", "—", Ui.Lacivert);
+        var acik = Ui.Kart("Açık sipariş", "—", Color.White);
         var kritik = Ui.Kart("Kritik stok", "—", Color.FromArgb(153, 61, 61));
         kartlar.Controls.Add(ciro, 0, 0);
         kartlar.Controls.Add(tahsilat, 1, 0);
         kartlar.Controls.Add(acik, 2, 0);
         kartlar.Controls.Add(kritik, 3, 0);
 
-        var alt = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
+        var alt = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Ui.Zemin };
         alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58));
         alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 42));
 
@@ -281,7 +282,9 @@ internal sealed class UrunPanel : XtraUserControl
             if (e.RowHandle < 0) return;
             if (_view.GetRowCellValue(e.RowHandle, "Durum")?.ToString() == "Kritik")
             {
-                e.Appearance.BackColor = Color.FromArgb(255, 244, 220);
+                e.Appearance.BackColor = Color.FromArgb(92, 64, 16);
+                e.Appearance.ForeColor = Color.White;
+                e.Appearance.Options.UseForeColor = true;
             }
         };
         Controls.Add(_grid);

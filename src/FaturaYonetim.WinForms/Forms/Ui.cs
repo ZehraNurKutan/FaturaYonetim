@@ -9,12 +9,13 @@ namespace FaturaYonetim.WinForms.Forms;
 
 internal static class Ui
 {
-    public static readonly Color Lacivert = Color.FromArgb(16, 42, 54);
-    public static readonly Color Teal = Color.FromArgb(26, 90, 104);
-    public static readonly Color Zemin = Color.FromArgb(244, 247, 248);
-    public static readonly Color Cizgi = Color.FromArgb(220, 228, 230);
-    public static readonly Color Yazi = Color.FromArgb(28, 37, 42);
-    public static readonly Color Soluk = Color.FromArgb(96, 110, 116);
+    public static readonly Color Lacivert = Color.Black;
+    public static readonly Color Teal = Color.FromArgb(46, 160, 176);
+    public static readonly Color Zemin = Color.Black;
+    public static readonly Color Cizgi = Color.FromArgb(48, 48, 48);
+    public static readonly Color Yazi = Color.White;
+    public static readonly Color Soluk = Color.FromArgb(176, 176, 176);
+    public static readonly Color KartZemin = Color.FromArgb(18, 18, 18);
 
     private static readonly Dictionary<string, string> Basliklar = new()
     {
@@ -135,14 +136,24 @@ internal static class Ui
         view.RowHeight = 28;
         view.Appearance.HeaderPanel.Font = new Font("Segoe UI", 9, FontStyle.Bold);
         view.Appearance.HeaderPanel.ForeColor = Teal;
+        view.Appearance.HeaderPanel.BackColor = KartZemin;
         view.Appearance.HeaderPanel.Options.UseFont = true;
         view.Appearance.HeaderPanel.Options.UseForeColor = true;
+        view.Appearance.HeaderPanel.Options.UseBackColor = true;
         view.Appearance.Row.Font = new Font("Segoe UI", 9);
+        view.Appearance.Row.ForeColor = Yazi;
+        view.Appearance.Row.BackColor = Zemin;
         view.Appearance.Row.Options.UseFont = true;
-        view.Appearance.EvenRow.BackColor = Color.FromArgb(241, 247, 248);
+        view.Appearance.Row.Options.UseForeColor = true;
+        view.Appearance.Row.Options.UseBackColor = true;
+        view.Appearance.Empty.BackColor = Zemin;
+        view.Appearance.Empty.Options.UseBackColor = true;
+        view.Appearance.EvenRow.BackColor = Color.FromArgb(22, 22, 22);
+        view.Appearance.EvenRow.ForeColor = Yazi;
         view.Appearance.EvenRow.Options.UseBackColor = true;
-        view.Appearance.FocusedRow.BackColor = Color.FromArgb(220, 236, 238);
-        view.Appearance.FocusedRow.ForeColor = Yazi;
+        view.Appearance.EvenRow.Options.UseForeColor = true;
+        view.Appearance.FocusedRow.BackColor = Color.FromArgb(26, 90, 104);
+        view.Appearance.FocusedRow.ForeColor = Color.White;
         view.Appearance.FocusedRow.Options.UseBackColor = true;
         view.Appearance.FocusedRow.Options.UseForeColor = true;
         return grid;
@@ -175,7 +186,7 @@ internal static class Ui
             Margin = new Padding(0, 0, 12, 0),
             Padding = new Padding(16, 12, 16, 12)
         };
-        kart.Appearance.BackColor = Color.White;
+        kart.Appearance.BackColor = KartZemin;
         kart.Appearance.Options.UseBackColor = true;
         var degerEtiket = new LabelControl
         {
@@ -221,7 +232,7 @@ internal static class Ui
             Padding = new Padding(0, 0, 0, 8)
         };
         etiket.Appearance.Font = new Font("Segoe UI", 11, FontStyle.Bold);
-        etiket.Appearance.ForeColor = Lacivert;
+        etiket.Appearance.ForeColor = Yazi;
         etiket.Appearance.Options.UseFont = true;
         etiket.Appearance.Options.UseForeColor = true;
         return etiket;

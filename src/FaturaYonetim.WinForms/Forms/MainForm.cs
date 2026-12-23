@@ -60,11 +60,11 @@ internal sealed class MainForm : XtraForm
         menu.Controls.Add(rol);
         menu.Controls.Add(marka);
 
-        var ust = new Panel { Dock = DockStyle.Top, Height = 72, BackColor = Color.White, Padding = new Padding(22, 12, 22, 8) };
+        var ust = new Panel { Dock = DockStyle.Top, Height = 72, BackColor = Color.Black, Padding = new Padding(22, 12, 22, 8) };
         _baslik.Dock = DockStyle.Top;
         _baslik.AutoSizeMode = LabelAutoSizeMode.Vertical;
         _baslik.Appearance.Font = new Font("Segoe UI", 16, FontStyle.Bold);
-        _baslik.Appearance.ForeColor = Ui.Lacivert;
+        _baslik.Appearance.ForeColor = Color.White;
         _baslik.Appearance.Options.UseFont = true;
         _baslik.Appearance.Options.UseForeColor = true;
         _altBaslik.Dock = DockStyle.Top;
@@ -76,7 +76,7 @@ internal sealed class MainForm : XtraForm
         ust.Controls.Add(_altBaslik);
         ust.Controls.Add(_baslik);
 
-        var durum = new Panel { Dock = DockStyle.Bottom, Height = 28, BackColor = Color.White };
+        var durum = new Panel { Dock = DockStyle.Bottom, Height = 28, BackColor = Color.Black };
         var durumYazi = new Label
         {
             Dock = DockStyle.Fill,

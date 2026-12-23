@@ -27,7 +27,7 @@ internal static class Program
         ApplicationConfiguration.Initialize();
         WindowsFormsSettings.LoadApplicationSettings();
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 9.5f);
-        UserLookAndFeel.Default.SetSkinStyle(SkinStyle.Office2019Colorful);
+        UserLookAndFeel.Default.SetSkinStyle(SkinStyle.Office2019Black);
         QuestPDF.Settings.License = LicenseType.Community;
 
         var services = new ServiceCollection();

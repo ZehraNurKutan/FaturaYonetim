@@ -20,7 +20,7 @@ internal sealed class LoginForm : XtraForm
         MaximizeBox = false;
         MinimizeBox = false;
         ClientSize = new Size(860, 480);
-        BackColor = Color.White;
+        BackColor = Color.Black;
 
         var sol = new Panel { Dock = DockStyle.Left, Width = 340, BackColor = Ui.Lacivert, Padding = new Padding(36) };
         var marka = new Label
@@ -51,12 +51,12 @@ internal sealed class LoginForm : XtraForm
         sol.Controls.Add(aciklama);
         sol.Controls.Add(alt);
 
-        var sag = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(48, 56, 48, 32) };
+        var sag = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black, Padding = new Padding(48, 56, 48, 32) };
         var baslik = new Label
         {
             Text = "Oturum açın",
             Font = new Font("Segoe UI", 20, FontStyle.Bold),
-            ForeColor = Ui.Lacivert,
+            ForeColor = Color.White,
             AutoSize = true,
             Location = new Point(48, 56)
         };
