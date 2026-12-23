@@ -3,6 +3,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
+using FaturaYonetim.Core.Enums;
 
 namespace FaturaYonetim.WinForms.Forms;
 
@@ -25,6 +26,7 @@ internal static class Ui
         ["VergiNo"] = "Vergi no",
         ["VergiDairesi"] = "Vergi dairesi",
         ["UrunAdi"] = "Ürün",
+        ["Urun"] = "Ürün",
         ["Birim"] = "Birim",
         ["BirimFiyat"] = "Birim fiyat",
         ["Kdv"] = "KDV %",
@@ -60,9 +62,55 @@ internal static class Ui
         "BirimFiyat", "ToplamTutar", "GenelToplam", "Tutar"
     ];
 
+    public static string SiparisDurumYazi(SiparisDurumu durum) => durum switch
+    {
+        SiparisDurumu.Onaylandi => "Onaylandı",
+        SiparisDurumu.Tamamlandi => "Tamamlandı",
+        SiparisDurumu.Iptal => "İptal",
+        _ => "Beklemede"
+    };
+
+    public static SiparisDurumu SiparisDurumOku(string text) => text switch
+    {
+        "Onaylandı" or "Onaylandi" => SiparisDurumu.Onaylandi,
+        "Kargoda" => SiparisDurumu.Kargoda,
+        "Tamamlandı" or "Tamamlandi" => SiparisDurumu.Tamamlandi,
+        "İptal" or "Iptal" => SiparisDurumu.Iptal,
+        _ => SiparisDurumu.Beklemede
+    };
+
+    public static string OdemeYazi(OdemeDurumu durum) => durum switch
+    {
+        OdemeDurumu.Kismi => "Kısmi",
+        OdemeDurumu.Odendi => "Ödendi",
+        _ => "Bekliyor"
+    };
+
+    public static OdemeDurumu OdemeOku(string text) => text switch
+    {
+        "Kısmi" or "Kismi" => OdemeDurumu.Kismi,
+        "Ödendi" or "Odendi" => OdemeDurumu.Odendi,
+        _ => OdemeDurumu.Bekliyor
+    };
+
+    public static string RolYazi(KullaniciRol rol) =>
+        rol == KullaniciRol.Admin ? "Yönetici" : "Kullanıcı";
+
+    public static KullaniciRol RolOku(string text) =>
+        text is "Yönetici" or "Admin" ? KullaniciRol.Admin : KullaniciRol.Kullanici;
+
     public static void Hata(Exception ex)
     {
-        var mesaj = ex.InnerException is null ? ex.Message : ex.Message + Environment.NewLine + ex.InnerException.Message;
+        var mesaj = ex is InvalidOperationException or ArgumentException
+            ? ex.Message
+            : ex.InnerException?.Message ?? ex.Message;
+
+        if (mesaj.Contains("FOREIGN KEY", StringComparison.OrdinalIgnoreCase) ||
+            mesaj.Contains("constraint", StringComparison.OrdinalIgnoreCase))
+        {
+            mesaj = "Bu kayıt başka bir işlemde kullanıldığı için silinemedi veya kaydedilemedi.";
+        }
+
         XtraMessageBox.Show(mesaj, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
 

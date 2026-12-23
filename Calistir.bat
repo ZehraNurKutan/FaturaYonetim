@@ -2,16 +2,15 @@
 title Fatura / Siparis Yonetimi
 cd /d "%~dp0"
 
-set "DOTNET=C:\Program Files\dotnet\dotnet.exe"
-if not exist "%DOTNET%" (
-    echo .NET 8 bulunamadi.
-    echo "C:\Program Files\dotnet\dotnet.exe" yolunu kontrol et.
+where dotnet >nul 2>nul
+if errorlevel 1 (
+    echo .NET 8 SDK bulunamadi.
     pause
     exit /b 1
 )
 
 echo Uygulama aciliyor, pencereyi kapatma...
-"%DOTNET%" run --project "src\FaturaYonetim.App\FaturaYonetim.App.csproj"
+dotnet run --project "src\FaturaYonetim.WinForms\FaturaYonetim.WinForms.csproj"
 echo.
 echo Uygulama kapandi.
 pause

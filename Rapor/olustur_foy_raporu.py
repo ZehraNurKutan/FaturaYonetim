@@ -133,7 +133,7 @@ def build():
         ["Belge", "QuestPDF ile fatura PDF çıktısı"],
         ["Sürüm kontrolü", "GitHub"],
     ])
-    add_text(doc, "DevExpress paketleri NuGet üzerinden eklendi. Bu makinede lisans dosyası yoktur; derleme deneme uyarısı verir. Deneme süresi 27 Aralık 2026'da biter. Lisans anahtarı %AppData%\\DevExpress\\DevExpress_License.txt dosyasına konur.")
+    add_text(doc, "DevExpress paketleri NuGet üzerinden eklendi. Lisans anahtarı %AppData%\\DevExpress\\DevExpress_License.txt dosyasına konur. Anahtar yoksa derleme deneme uyarısı verir.")
     add_text(doc, "Yapay zeka için bulut API kullanılmadı. Böylece rapora veya depoya API anahtarı yazılmaz. Model, uygulamanın kendi satış kayıtlarından öğrenir.")
 
     add_h(doc, "3. Veritabanı tasarımı")

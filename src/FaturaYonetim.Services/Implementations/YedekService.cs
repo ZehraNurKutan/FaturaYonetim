@@ -20,12 +20,25 @@ public class YedekService : IYedekService
     {
         var yol = DatabasePaths.GetDatabasePath();
         var info = new FileInfo(yol);
+        var wal = new FileInfo(yol + "-wal");
+        var boyut = info.Exists ? info.Length : 0;
+        if (wal.Exists)
+        {
+            boyut += wal.Length;
+        }
+
+        DateTime? son = info.Exists ? info.LastWriteTime : null;
+        if (wal.Exists && (son is null || wal.LastWriteTime > son))
+        {
+            son = wal.LastWriteTime;
+        }
+
         return new YedekBilgi
         {
             Yol = yol,
             DosyaVar = info.Exists,
-            Boyut = info.Exists ? info.Length : 0,
-            SonDegisiklik = info.Exists ? info.LastWriteTime : null
+            Boyut = boyut,
+            SonDegisiklik = son
         };
     }
 

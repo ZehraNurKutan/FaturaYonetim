@@ -26,7 +26,7 @@ internal sealed class SiparisPanel : XtraUserControl
     {
         _grid = Ui.Grid(out _view);
         _miktar.Text = "1";
-        _durum.Properties.Items.AddRange(new[] { "Beklemede", "Onaylandi", "Kargoda", "Tamamlandi", "Iptal" });
+        _durum.Properties.Items.AddRange(new[] { "Beklemede", "Onaylandı", "Kargoda", "Tamamlandı", "İptal" });
         _durum.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
 
         var sag = new PanelControl { Dock = DockStyle.Right, Width = 320, Padding = new Padding(10), AutoScroll = true };
@@ -56,7 +56,9 @@ internal sealed class SiparisPanel : XtraUserControl
 
         _view.FocusedRowChanged += (_, _) =>
         {
-            if (Ui.Kimlik(_view.GetFocusedRowCellValue("Id"), out var id)) _secili = id;
+            if (!Ui.Kimlik(_view.GetFocusedRowCellValue("Id"), out var id)) return;
+            _secili = id;
+            _durum.Text = _view.GetFocusedRowCellValue("Durum")?.ToString() ?? "Beklemede";
         };
         Controls.Add(_grid);
         Controls.Add(sag);
@@ -79,7 +81,7 @@ internal sealed class SiparisPanel : XtraUserControl
                 Musteri = x.Musteri.TamAd,
                 Tarih = x.SiparisTarihi.ToString("dd.MM.yyyy"),
                 Teslim = x.TeslimTarihi?.ToString("dd.MM.yyyy"),
-                Durum = x.Durum.ToString(),
+                Durum = Ui.SiparisDurumYazi(x.Durum),
                 x.ToplamTutar
             }).ToList();
             Ui.Bitir(_view);
@@ -146,7 +148,7 @@ internal sealed class SiparisPanel : XtraUserControl
 
         try
         {
-            var durum = Enum.Parse<SiparisDurumu>(_durum.Text);
+            var durum = Ui.SiparisDurumOku(_durum.Text);
             await Program.Services.GetRequiredService<ISiparisService>().UpdateDurumAsync(_secili.Value, durum);
             await YukleAsync();
         }
@@ -177,7 +179,7 @@ internal sealed class FaturaPanel : XtraUserControl
     public FaturaPanel()
     {
         _grid = Ui.Grid(out _view);
-        _odeme.Properties.Items.AddRange(new[] { "Bekliyor", "Kismi", "Odendi" });
+        _odeme.Properties.Items.AddRange(new[] { "Bekliyor", "Kısmi", "Ödendi" });
         _odeme.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
 
         var sag = new PanelControl { Dock = DockStyle.Right, Width = 340, Padding = new Padding(10), AutoScroll = true };
@@ -217,7 +219,7 @@ internal sealed class FaturaPanel : XtraUserControl
                 x.FaturaNo,
                 Musteri = x.Siparis.Musteri.TamAd,
                 Tarih = x.FaturaTarihi.ToString("dd.MM.yyyy"),
-                Odeme = x.OdemeDurumu.ToString(),
+                Odeme = Ui.OdemeYazi(x.OdemeDurumu),
                 x.GenelToplam
             }).ToList();
             var acik = await service.GetFaturalanabilirSiparislerAsync();
@@ -234,7 +236,7 @@ internal sealed class FaturaPanel : XtraUserControl
         var fatura = await Program.Services.GetRequiredService<IFaturaService>().GetByIdAsync(id);
         if (fatura is null) return;
         var kural = OdemeKurali.Olustur(fatura.OdemeDurumu);
-        _odeme.Text = fatura.OdemeDurumu.ToString();
+        _odeme.Text = Ui.OdemeYazi(fatura.OdemeDurumu);
         var kalan = fatura.OdemeDurumu == OdemeDurumu.Kismi
             ? "Kalan tutar bu kayıtta ayrıca tutulmuyor."
             : $"Kalan: {kural.KalanTutar(fatura.GenelToplam):N2} TL";
@@ -267,7 +269,7 @@ internal sealed class FaturaPanel : XtraUserControl
         try
         {
             await Program.Services.GetRequiredService<IFaturaService>()
-                .UpdateOdemeDurumuAsync(_secili.Value, Enum.Parse<OdemeDurumu>(_odeme.Text));
+                .UpdateOdemeDurumuAsync(_secili.Value, Ui.OdemeOku(_odeme.Text));
             await YukleAsync();
         }
         catch (Exception ex) { Ui.Hata(ex); }
@@ -332,7 +334,12 @@ internal sealed class RaporPanel : XtraUserControl
                     $"Sipariş: {rapor.SiparisAdedi} / {rapor.SiparisCiro:N2} TL    " +
                     $"Fatura: {rapor.FaturaAdedi} / {rapor.FaturaCiro:N2} TL    " +
                     $"Tahsil: {rapor.TahsilEdilen:N2} TL    Bekleyen: {rapor.BekleyenTahsilat:N2} TL";
-                grid.DataSource = rapor.EnCokSatanlar.ToList();
+                grid.DataSource = rapor.EnCokSatanlar.Select(x => new
+                {
+                    Urun = x.UrunAdi,
+                    x.Miktar,
+                    x.Tutar
+                }).ToList();
                 Ui.Bitir(view);
             }
             catch (Exception ex) { Ui.Hata(ex); }
@@ -397,8 +404,8 @@ internal sealed class KullaniciPanel : XtraUserControl
         _grid = Ui.Grid(out _view);
         _sifre.Properties.UseSystemPasswordChar = true;
         _mevcutSifre.Properties.UseSystemPasswordChar = true;
-        _rol.Properties.Items.AddRange(new[] { "Kullanici", "Admin" });
-        _rol.Text = "Kullanici";
+        _rol.Properties.Items.AddRange(new[] { "Kullanıcı", "Yönetici" });
+        _rol.Text = "Kullanıcı";
 
         var sag = new PanelControl { Dock = DockStyle.Right, Width = 300, Padding = new Padding(10), AutoScroll = true };
         var kaydet = Ui.Dugme("Kaydet");
@@ -433,7 +440,7 @@ internal sealed class KullaniciPanel : XtraUserControl
             _secili = id;
             _ad.Text = _view.GetFocusedRowCellValue("KullaniciAdi")?.ToString();
             _adSoyad.Text = _view.GetFocusedRowCellValue("AdSoyad")?.ToString();
-            _rol.Text = _view.GetFocusedRowCellValue("Rol")?.ToString();
+            _rol.Text = _view.GetFocusedRowCellValue("Rol")?.ToString() ?? "Kullanıcı";
             _aktif.Checked = _view.GetFocusedRowCellValue("Aktif") is true;
         };
         Controls.Add(_grid);
@@ -446,7 +453,7 @@ internal sealed class KullaniciPanel : XtraUserControl
         try
         {
             var list = await Program.Services.GetRequiredService<IKullaniciService>().SearchAsync(null, _aktor.Id);
-            _grid.DataSource = list.Select(x => new { x.Id, x.KullaniciAdi, x.AdSoyad, Rol = x.Rol.ToString(), x.Aktif }).ToList();
+            _grid.DataSource = list.Select(x => new { x.Id, x.KullaniciAdi, x.AdSoyad, Rol = Ui.RolYazi(x.Rol), x.Aktif }).ToList();
             Ui.Bitir(_view);
         }
         catch (Exception ex) { Ui.Hata(ex); }
@@ -465,11 +472,11 @@ internal sealed class KullaniciPanel : XtraUserControl
                     return;
                 }
 
-                await service.CreateAsync(_ad.Text, _sifre.Text, _adSoyad.Text, Enum.Parse<KullaniciRol>(_rol.Text), _aktor.Id);
+                await service.CreateAsync(_ad.Text, _sifre.Text, _adSoyad.Text, Ui.RolOku(_rol.Text), _aktor.Id);
             }
             else
             {
-                await service.UpdateAsync(_secili.Value, _ad.Text, _adSoyad.Text, Enum.Parse<KullaniciRol>(_rol.Text), _aktif.Checked, _aktor.Id);
+                await service.UpdateAsync(_secili.Value, _ad.Text, _adSoyad.Text, Ui.RolOku(_rol.Text), _aktif.Checked, _aktor.Id);
                 if (!string.IsNullOrWhiteSpace(_sifre.Text))
                 {
                     var mevcut = _secili.Value == _aktor.Id ? _mevcutSifre.Text : null;

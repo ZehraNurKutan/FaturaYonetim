@@ -26,7 +26,7 @@ Veritabanı dosyası uygulama klasöründe değil, kullanıcının yerel klasör
 
 `%LocalAppData%\FaturaYonetim\fatura.db`
 
-İlk açılışta şema oluşturulur ve yönetici hesabı hazırlanır. Parola, bağlantı dizesi veya API anahtarı repoda tutulmaz.
+İlk açılışta şema oluşturulur, yönetici hesabı hazırlanır ve ürün yoksa örnek müşteri, sipariş ve fatura kayıtları yazılır. Parola, bağlantı dizesi veya API anahtarı repoda tutulmaz.
 
 ## DevExpress
 
@@ -47,7 +47,7 @@ NuGet paketleri deneme derlemesidir. Lisans veya 30 günlük deneme anahtarı yo
 | `FaturaYonetim.Services` | İş kuralları, arayüzler, ML.NET tahmini |
 | `FaturaYonetim.WinForms` | DevExpress Windows Forms arayüzü |
 
-Çözümde eski WPF projesi `FaturaYonetim.App` durur. Teslim edilen arayüz Windows Forms projesidir.
+Teslim edilen arayüz Windows Forms projesidir. Çözümü açınca başlangıç projesi `FaturaYonetim.WinForms` olmalıdır. Yazılı rapor `Rapor/Donem-Projesi-Raporu.pdf` dosyasındadır.
 
 ## Ekranlar
 

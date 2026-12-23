@@ -1,3 +1,4 @@
+using System.Globalization;
 using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 using FaturaYonetim.Data;
@@ -17,6 +18,12 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
+        var kultur = new CultureInfo("tr-TR");
+        CultureInfo.DefaultThreadCurrentCulture = kultur;
+        CultureInfo.DefaultThreadCurrentUICulture = kultur;
+        Thread.CurrentThread.CurrentCulture = kultur;
+        Thread.CurrentThread.CurrentUICulture = kultur;
+
         ApplicationConfiguration.Initialize();
         WindowsFormsSettings.LoadApplicationSettings();
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 9.5f);
@@ -43,6 +50,8 @@ internal static class Program
             using var db = factory.CreateDbContext();
             db.Database.Migrate();
             scope.ServiceProvider.GetRequiredService<IKullaniciService>().EnsureDefaultAdminAsync().GetAwaiter().GetResult();
+            DemoVeri.EnsureAsync(db).GetAwaiter().GetResult();
+            db.Database.ExecuteSqlRaw("PRAGMA wal_checkpoint(TRUNCATE);");
         }
         catch (Exception ex)
         {

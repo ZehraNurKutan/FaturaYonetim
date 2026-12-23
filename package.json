@@ -1,0 +1,7 @@
+{
+  "name": "fatura-yonetim",
+  "private": true,
+  "scripts": {
+    "dev": "dotnet run --project src/FaturaYonetim.WinForms/FaturaYonetim.WinForms.csproj"
+  }
+}
